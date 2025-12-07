@@ -137,3 +137,32 @@
     font-family: var(--font-sans);
   }
 }
+
+/* Power Apps compatibility - ensure touch/pointer events work properly */
+[data-radix-popper-content-wrapper] {
+  pointer-events: auto !important;
+}
+
+[data-slot="dropdown-menu-content"],
+[data-slot="dropdown-menu-trigger"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Power Apps iframe - portal container for Radix UI dropdowns */
+#radix-portal-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  isolation: isolate;
+}
+
+#radix-portal-container > * {
+  pointer-events: auto;
+}
+
+/* Ensure dropdown content appears above Power Apps shell overlays */
+[data-slot="dropdown-menu-content"] {
+  z-index: 10000 !important;
+}

@@ -22,40 +22,34 @@ A production-ready starter template for building Power Apps Code Apps with React
 
 ### Setup
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/power-apps-code-starter.git
-   cd power-apps-code-starter
-   ```
-
-2. **Install dependencies**
+1. **Install dependencies**
    ```bash
    npm install
    ```
 
-3. **Authenticate to Power Platform**
+2. **Authenticate to Power Platform**
    ```bash
    pac auth create
    ```
    Sign in with your Power Platform account when prompted.
 
-4. **Select your environment**
+3. **Select your environment**
    ```bash
    pac env select -env https://your-org.crm.dynamics.com
    ```
 
-5. **Initialize as a Code App**
+4. **Initialize as a Code App**
    ```bash
    pac code init --displayName "Your App Name"
    ```
 
-6. **Add Dataverse data source**
+5. **Add Dataverse data source**
    ```bash
    pac code add-data-source -a dataverse -t account
    ```
    This generates TypeScript types and services in `src/generated/`.
 
-7. **Run the development server**
+6. **Run the development server**
    ```bash
    npm run dev
    ```

@@ -1,13 +1,13 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Blocks, BookOpen, Github } from "lucide-react"
+import { Blocks, BookOpen } from "lucide-react"
 import type { PageId } from "@/components/app-sidebar"
 
-interface HomePageProps {
+interface OverviewPageProps {
   onNavigate: (page: PageId) => void
 }
 
-export function HomePage({ onNavigate }: HomePageProps) {
+export function OverviewPage({ onNavigate }: OverviewPageProps) {
   return (
     <div className="space-y-6">
       {/* Hero section */}
@@ -122,30 +122,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </CardContent>
         </Card>
       </div>
-
-      {/* Quick start */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Quick Start</CardTitle>
-          <CardDescription>Get up and running in minutes</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="rounded-lg bg-muted p-4 font-mono text-sm overflow-x-auto">
-            <div className="text-muted-foreground"># Clone the template</div>
-            <div>git clone [repository-url]</div>
-            <div className="mt-2 text-muted-foreground"># Install dependencies</div>
-            <div>npm install</div>
-            <div className="mt-2 text-muted-foreground"># Start development server</div>
-            <div>npm run dev</div>
-          </div>
-          <Button variant="outline" asChild>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-              <Github className="mr-2 size-4" />
-              View on GitHub
-            </a>
-          </Button>
-        </CardContent>
-      </Card>
     </div>
   )
 }

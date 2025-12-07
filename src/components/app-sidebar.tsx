@@ -5,7 +5,7 @@ import {
   ChevronRight,
   ChevronsUpDown,
   Database,
-  Home,
+  LayoutDashboard,
   LogOut,
   Moon,
   Settings,
@@ -49,7 +49,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 
-export type PageId = "home" | "controls" | "how-to-use" | "accounts"
+export type PageId = "overview" | "controls" | "how-to-use" | "accounts"
 
 interface AppSidebarProps {
   currentPage: PageId
@@ -62,7 +62,7 @@ const navMain = [
     icon: Sparkles,
     isActive: true,
     items: [
-      { id: "home" as const, title: "Home", icon: Home },
+      { id: "overview" as const, title: "Overview", icon: LayoutDashboard },
       { id: "controls" as const, title: "Control Examples", icon: Blocks },
       { id: "how-to-use" as const, title: "How to Use", icon: BookOpen },
     ],
@@ -89,29 +89,29 @@ function NavUser() {
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        <DropdownMenu>
+        <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size="lg"
-              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground touch-manipulation select-none"
             >
-              <Avatar className="h-8 w-8 rounded-lg">
+              <Avatar className="h-8 w-8 rounded-lg pointer-events-none">
                 <AvatarImage src={user.avatar} alt={user.name} />
                 <AvatarFallback className="rounded-lg">
                   <User2 className="size-4" />
                 </AvatarFallback>
               </Avatar>
-              <div className="grid flex-1 text-left text-sm leading-tight">
+              <div className="grid flex-1 text-left text-sm leading-tight pointer-events-none">
                 <span className="truncate font-medium">{user.name}</span>
                 <span className="truncate text-xs">{user.email}</span>
               </div>
-              <ChevronsUpDown className="ml-auto size-4" />
+              <ChevronsUpDown className="ml-auto size-4 pointer-events-none" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
             className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
             side={isMobile ? "bottom" : "right"}
-            align="end"
+            align="start"
             sideOffset={4}
           >
             <DropdownMenuLabel className="p-0 font-normal">
@@ -172,11 +172,11 @@ export function AppSidebar({ currentPage, onNavigate }: AppSidebarProps) {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <DropdownMenu>
+            <DropdownMenu modal={false}>
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton
                   size="lg"
-                  className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                  className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground touch-manipulation"
                 >
                   <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                     <Blocks className="size-4" />
@@ -250,7 +250,7 @@ export function AppSidebar({ currentPage, onNavigate }: AppSidebarProps) {
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className="relative z-10">
         <NavUser />
       </SidebarFooter>
     </Sidebar>
